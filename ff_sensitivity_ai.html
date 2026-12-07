@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<title>FF SENSITIVITY AI — Tạo độ nhạy Free Fire theo thiết bị</title>
+<meta name="description" content="Nhập tên máy, tần số quét và phiên bản Free Fire để AI tạo cấu hình độ nhạy chuẩn. Mở khóa VIP: Tâm ảo, Fix lố, Aimlock, Tăng nhạy.">
+<style>
+/* ============================================================
+   FF SENSITIVITY AI — Design System
+   ============================================================ */
+:root{
+  --bg:#06070b;
+  --panel:rgba(255,255,255,.048);
+  --panel-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --orange:#ff5a1f;
+  --amber:#ffb020;
+  --cyan:#22d3ee;
+  --violet:#8b5cf6;
+  --text:#eef1f6;
+  --muted:#8b93a5;
+  --muted-2:#5d6577;
+  --ok:#22c55e;
+  --danger:#ef4444;
+  --radius:20px;
+  --radius-sm:12px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.55;
+}
+img,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(255,90,31,.35);color:#fff}
+
+/* ---------- background ---------- */
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 540px at 8% -10%, rgba(255,90,31,.24), transparent 62%),
+  radial-gradient(820px 480px at 96% 2%, rgba(34,211,238,.15), transparent 60%),
+  radial-gradient(760px 560px at 50% 108%, rgba(255,176,32,.11), transparent 66%),
+  var(--bg);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:58px 58px;
+  -webkit-mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 76%);}
+.scanline{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.014) 3px 4px);}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+.section{padding:26px 0}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(6,7,11,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:15px}
+.logo-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--orange),#ff2d2d 55%,var(--amber));
+  box-shadow:0 0 22px -4px rgba(255,90,31,.8);flex:none}
+.logo-mark svg{width:17px;height:17px}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.14em}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  border:1px solid var(--line-2);background:var(--panel);color:var(--muted)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--muted-2);flex:none}
+.chip.on{color:var(--amber);border-color:rgba(255,176,32,.42);background:rgba(255,176,32,.1)}
+.chip.on .dot{background:var(--amber);box-shadow:0 0 10px rgba(255,176,32,.9);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 30px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  color:#ffc46b;background:rgba(255,90,31,.11);border:1px solid rgba(255,90,31,.3)}
+.badge svg{width:13px;height:13px}
+h1{font-size:clamp(31px,7.4vw,58px);line-height:1.03;font-weight:850;letter-spacing:-.028em;margin:20px 0 14px}
+h1 .grad{background:linear-gradient(100deg,#ff5a1f 0%,#ffb020 42%,#22d3ee 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.65}
+.hero-stat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.stat{padding:12px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:104px}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+/* ---------- panels ---------- */
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.058),rgba(255,255,255,.018));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 24px 70px -40px rgba(0,0,0,.95)}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.panel-head .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:rgba(255,90,31,.14);border:1px solid rgba(255,90,31,.3);color:var(--orange)}
+.panel-head .ic svg{width:18px;height:18px}
+.panel-head h2{font-size:16.5px;font-weight:750;letter-spacing:-.01em;line-height:1.25}
+.panel-head p{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+/* ---------- form ---------- */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field label .req{color:var(--orange)}
+.control{position:relative;display:flex;align-items:center}
+.control .adorn{position:absolute;left:13px;color:var(--muted-2);pointer-events:none;display:flex}
+.control .adorn svg{width:15px;height:15px}
+.control .suffix{position:absolute;right:13px;font-size:12px;font-weight:700;color:var(--muted-2);pointer-events:none}
+input[type=text],input[type=number],select{
+  width:100%;padding:13px 14px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  color:var(--text);font-size:14.5px;outline:none;transition:.18s;
+  appearance:none;-webkit-appearance:none}
+.control.has-ico input,.control.has-ico select{padding-left:37px}
+input.has-suffix{padding-right:44px}
+input::placeholder{color:#565e70}
+input:focus,select:focus{border-color:rgba(255,90,31,.62);background:rgba(255,90,31,.06);
+  box-shadow:0 0 0 3px rgba(255,90,31,.13)}
+select{cursor:pointer;padding-right:36px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b93a5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center}
+select option{background:#12141c;color:var(--text)}
+
+/* segmented */
+.seg{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.seg button{flex:1;padding:9px 4px;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.18s;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button.active{background:linear-gradient(135deg,rgba(255,90,31,.9),rgba(255,45,45,.85));
+  color:#fff;box-shadow:0 6px 18px -8px rgba(255,90,31,.9)}
+
+/* CTA */
+.cta{width:100%;margin-top:22px;padding:17px;border-radius:15px;
+  background:linear-gradient(135deg,#ff5a1f,#ff2d2d 52%,#ff8a00);
+  color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 18px 44px -18px rgba(255,90,31,.95);
+  transition:transform .16s,box-shadow .16s,filter .16s;position:relative;overflow:hidden}
+.cta:hover{transform:translateY(-2px);box-shadow:0 24px 54px -18px rgba(255,90,31,1);filter:brightness(1.06)}
+.cta:active{transform:translateY(0) scale(.99)}
+.cta svg{width:18px;height:18px}
+.cta:disabled{opacity:.62;pointer-events:none}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);
+  transform:skewX(-18deg);animation:sheen 3.6s infinite}
+@keyframes sheen{0%{left:-60%}55%{left:130%}100%{left:130%}}
+
+.err{display:none;margin-top:12px;padding:11px 14px;border-radius:11px;font-size:13px;
+  color:#ffb4b4;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)}
+.err.show{display:block}
+
+/* ---------- AI analyzing ---------- */
+.airun{display:none;margin-top:20px;border-radius:16px;padding:18px;
+  background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.24);position:relative;overflow:hidden}
+.airun.show{display:block}
+.airun::before{content:"";position:absolute;left:0;right:0;height:2px;top:0;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scanY 1.5s linear infinite}
+@keyframes scanY{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.airun-top{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.airun-top .spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(34,211,238,.28);
+  border-top-color:var(--cyan);animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.airun ul{list-style:none;display:grid;gap:8px}
+.airun li{font-family:var(--mono);font-size:12.3px;color:#9fb0c4;display:flex;gap:9px;
+  opacity:0;transform:translateX(-7px);animation:slideIn .3s forwards}
+@keyframes slideIn{to{opacity:1;transform:none}}
+.airun li b{color:var(--ok);font-weight:700}
+.airun li::before{content:"›";color:var(--cyan);flex:none;font-weight:800}
+
+/* ---------- results ---------- */
+#results{display:none}
+#results.show{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.profile{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pf{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;
+  font-size:12px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--muted)}
+.pf b{color:var(--text);font-weight:700}
+.pf .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+
+.sens-list{display:grid;gap:13px}
+.sens{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+  padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.032);
+  border:1px solid rgba(255,255,255,.06);transition:.2s}
+.sens:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.13)}
+.sens-name{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:650}
+.sens-name .tag{font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:5px;
+  background:rgba(34,211,238,.13);color:#67e8f9;text-transform:uppercase}
+.sens-val{font-family:var(--mono);font-size:19px;font-weight:800;letter-spacing:-.02em;
+  color:#fff;display:flex;align-items:baseline;gap:2px}
+.sens-val .u{font-size:11px;color:var(--muted-2);font-weight:700}
+.sens-track{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.sens-fill{height:100%;border-radius:99px;width:0;
+  background:linear-gradient(90deg,#ff5a1f,#ffb020);transition:width .9s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 14px -2px rgba(255,120,40,.85)}
+
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700;
+  background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);transition:.18s;
+  display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:linear-gradient(135deg,rgba(255,90,31,.92),rgba(255,45,45,.9));
+  border-color:transparent;box-shadow:0 12px 30px -16px rgba(255,90,31,.95)}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* ---------- key / vip ---------- */
+.keyzone{margin-top:6px}
+.keyrow{display:flex;gap:10px;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:190px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.keyrow .btn{flex:none;padding:13px 22px}
+.keystate{margin-top:13px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.keystate .k-dot{width:7px;height:7px;border-radius:50%;background:var(--muted-2);flex:none}
+.keystate.ok{color:#8ef0b0}
+.keystate.ok .k-dot{background:var(--ok);box-shadow:0 0 10px rgba(34,197,94,.9)}
+.keystate.bad{color:#ffb4b4}
+.keystate.bad .k-dot{background:var(--danger);box-shadow:0 0 10px rgba(239,68,68,.8)}
+.hint{font-size:11.5px;color:var(--muted-2);margin-top:10px;font-family:var(--mono)}
+.hint b{color:var(--amber)}
+
+.vipwrap{position:relative;margin-top:18px}
+.vipgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));transition:.4s}
+.vipwrap.locked .vipgrid{filter:blur(7px) saturate(.4);opacity:.5;pointer-events:none;user-select:none}
+.locklayer{position:absolute;inset:0;display:none;place-items:center;z-index:5;pointer-events:none}
+.vipwrap.locked .locklayer{display:grid}
+.locklayer .lk{display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:20px 26px;border-radius:16px;background:rgba(10,11,16,.86);
+  border:1px solid rgba(255,176,32,.34);box-shadow:0 24px 60px -20px rgba(0,0,0,.95);text-align:center}
+.locklayer .lk svg{width:26px;height:26px;color:var(--amber)}
+.locklayer .lk b{font-size:14px;font-weight:750}
+.locklayer .lk span{font-size:12px;color:var(--muted)}
+
+.vcard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.017));
+  border:1px solid var(--line);border-radius:16px;padding:17px;transition:.22s;position:relative;overflow:hidden}
+.vcard:hover{border-color:rgba(255,176,32,.3);transform:translateY(-2px)}
+.vcard-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.vcard-top .vi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.26);color:var(--amber)}
+.vcard-top .vi svg{width:16px;height:16px}
+.vcard-top h3{font-size:14px;font-weight:750;line-height:1.2}
+.vcard-top .en{font-size:10.5px;color:var(--muted-2);letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+.vcard > p{font-size:12px;color:var(--muted);margin:8px 0 13px;line-height:1.55}
+
+/* sliders */
+.slide{margin-bottom:12px}
+.slide:last-child{margin-bottom:0}
+.slide-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slide-top span{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.slide-top b{font-family:var(--mono);font-size:12.5px;color:var(--amber);font-weight:800}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;
+  background:rgba(255,255,255,.1);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,#ffb020,#ff5a1f);border:2px solid #0a0b10;
+  box-shadow:0 0 12px -1px rgba(255,140,40,.85);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:2px solid #0a0b10;
+  background:linear-gradient(135deg,#ffb020,#ff5a1f);box-shadow:0 0 12px -1px rgba(255,140,40,.85);cursor:pointer}
+
+/* crosshair preview */
+.xh-stage{position:relative;height:126px;border-radius:13px;margin-bottom:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,#1b2430,#0a0c11 72%);border:1px solid rgba(255,255,255,.09)}
+.xh-stage::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+.xh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);--sz:14px;--col:#22ff88;--op:1;opacity:var(--op)}
+.xh .bar{position:absolute;background:var(--col);border-radius:1px;box-shadow:0 0 6px var(--col)}
+.xh .h{width:var(--sz);height:1.6px;left:50%;transform:translateX(-50%)}
+.xh .v{height:var(--sz);width:1.6px;top:50%;transform:translateY(-50%)}
+.xh .t{top:calc(50% + 3px)}
+.xh .b{bottom:calc(50% + 3px)}
+.xh .l{left:calc(50% - 3px - var(--sz))}
+.xh .r{right:calc(50% - 3px - var(--sz))}
+.xh .c{width:2.2px;height:2.2px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--col)}
+.xh-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:calc(var(--sz)*2.4);height:calc(var(--sz)*2.4);border:1px solid var(--col);border-radius:50%;
+  opacity:.45;box-shadow:0 0 8px var(--col)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.chips button{padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:700;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);transition:.16s}
+.chips button.active{color:#0a0b10;background:var(--amber);border-color:var(--amber)}
+
+/* curve */
+.curvebox{border-radius:12px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.08);
+  padding:10px;margin-bottom:12px}
+.curvebox svg{width:100%;height:88px;overflow:visible}
+.curve-legend{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted-2);
+  font-family:var(--mono);margin-top:5px;letter-spacing:.04em}
+.curve-verdict{font-size:11.5px;margin-top:8px;font-weight:700}
+.curve-verdict.good{color:#8ef0b0}
+.curve-verdict.warn{color:#ffd08a}
+.curve-verdict.bad{color:#ffb4b4}
+
+/* aimlock preview */
+.fovbox{position:relative;height:126px;border-radius:13px;overflow:hidden;margin-bottom:12px;
+  background:radial-gradient(circle at 50% 50%,#1a1220,#0a0c11 74%);border:1px solid rgba(255,255,255,.09)}
+.fov-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  border:1.5px dashed rgba(139,92,246,.62);border-radius:50%;transition:.25s;box-shadow:0 0 20px -6px rgba(139,92,246,.7)}
+.fov-center{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;
+  transform:translate(-50%,-50%);background:#e9e4ff;box-shadow:0 0 10px #a78bfa}
+.fov-tgt{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--orange);
+  box-shadow:0 0 12px var(--orange);transition:left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1)}
+.fov-line{position:absolute;left:50%;top:50%;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.6),rgba(255,90,31,.6));
+  transform-origin:0 50%;transition:.55s cubic-bezier(.22,1,.36,1);opacity:.55}
+
+/* boost */
+.boostbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px;border-radius:12px;background:rgba(255,176,32,.07);border:1px solid rgba(255,176,32,.22);margin-top:12px}
+.boostbox p{font-size:11.5px;color:var(--muted);line-height:1.45}
+.boostbox b{font-family:var(--mono);font-size:17px;color:var(--amber)}
+.mini{padding:9px 14px;border-radius:10px;font-size:12px;font-weight:750;
+  background:linear-gradient(135deg,#ffb020,#ff7a1a);color:#0a0b10;transition:.16s;flex:none}
+.mini:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.mini.ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line-2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:200;
+  padding:12px 20px;border-radius:12px;background:rgba(16,18,24,.96);
+  border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:650;
+  box-shadow:0 20px 50px -16px rgba(0,0,0,.95);opacity:0;transition:.3s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.ok{border-color:rgba(34,197,94,.5);color:#b8f7cf}
+.toast.bad{border-color:rgba(239,68,68,.5);color:#ffc2c2}
+
+/* footer */
+footer{margin-top:44px;padding:26px 0 40px;border-top:1px solid rgba(255,255,255,.06);
+  text-align:center;font-size:12px;color:var(--muted-2);line-height:1.85}
+footer b{color:var(--muted)}
+footer .fm{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+footer .fm span{display:inline-flex;align-items:center;gap:6px}
+
+/* mobile tuning */
+@media (max-width:560px){
+  .wrap{padding:0 13px}
+  .hero{padding:36px 0 22px}
+  .panel{padding:17px;border-radius:17px}
+  .grid{grid-template-columns:1fr 1fr;gap:11px}
+  .field.wide{grid-column:1/-1}
+  .sens{padding:11px 13px}
+  .sens-val{font-size:17px}
+  .cta{padding:15px;font-size:14px}
+  .stat{padding:10px 14px;min-width:92px}
+  .stat b{font-size:17px}
+  .vipgrid{grid-template-columns:1fr}
+}
+@media (max-width:360px){
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="scanline"></div>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+      </span>
+      <div>FF SENSITIVITY <span style="color:var(--orange)">AI</span>
+        <small>DEVICE TUNED</small>
+      </div>
+    </div>
+    <div class="chip" id="topChip"><span class="dot"></span><span id="topChipText">FREE</span></div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="wrap hero">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    AI Engine · on-device
+  </div>
+  <h1>Cấu hình độ nhạy<br><span class="grad">theo đúng thiết bị của bạn</span></h1>
+  <p>Nhập tên máy, tần số quét và phiên bản Free Fire. Engine sẽ dựng hồ sơ thiết bị rồi tính ra 6 thông số độ nhạy — kèm gói VIP: Tâm ảo, Fix lố, Aimlock, Tăng nhạy.</p>
+  <div class="hero-stat">
+    <div class="stat"><b>6</b><span>Thông số</span></div>
+    <div class="stat"><b>60-165</b><span>Hz hỗ trợ</span></div>
+    <div class="stat"><b>0-200</b><span>Thang điểm</span></div>
+    <div class="stat"><b>4</b><span>Module VIP</span></div>
+  </div>
+</section>
+
+<!-- ================= INPUT ================= -->
+<section class="wrap section">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/>
+        </svg>
+      </span>
+      <div>
+        <h2>Thông tin thiết bị</h2>
+        <p>Engine đọc các thông số này để bù trừ độ nhạy</p>
+      </div>
+    </div>
+
+    <form id="ffForm" autocomplete="off">
+      <div class="grid">
+
+        <div class="field wide">
+          <label for="devName">Tên thiết bị <span class="req">*</span></label>
+          <div class="control has-ico">
+            <span class="adorn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            </span>
+            <input type="text" id="devName" list="devList" placeholder="VD: iPhone 13 / Redmi Note 12 / Galaxy A54" maxlength="60">
+          </div>
+          <datalist id="devList">
+            <option value="iPhone 11"></option><option value="iPhone 12"></option>
+            <option value="iPhone 13"></option><option value="iPhone 14"></option>
+            <option value="iPhone 15"></option><option value="iPhone SE"></option>
+            <option value="Samsung Galaxy A54"></option><option value="Samsung Galaxy S23"></option>
+            <option value="Samsung Galaxy M34"></option><option value="Xiaomi Redmi Note 12"></option>
+            <option value="Xiaomi Redmi Note 13"></option><option value="Xiaomi POCO X6"></option>
+            <option value="OPPO Reno 11"></option><option value="Realme 11 Pro"></option>
+            <option value="vivo V29"></option><option value="iQOO Z9"></option>
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="hz">Tần số quét (Hz) <span class="req">*</span></label>
+          <div class="control has-ico">
+            <span class="adorn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <select id="hz">
+              <option value="60">60 Hz</option>
+              <option value="90">90 Hz</option>
+              <option value="120" selected>120 Hz</option>
+              <option value="144">144 Hz</option>
+              <option value="165">165 Hz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="size">Kích thước màn hình <span class="req">*</span></label>
+          <div class="control has-ico">
+            <span class="adorn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+            </span>
+            <input type="number" id="size" class="has-suffix" value="6.5" min="4" max="13" step="0.1" inputmode="decimal">
+            <span class="suffix">inch</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ffver">Phiên bản Free Fire</label>
+          <div class="control has-ico">
+            <span class="adorn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            </span>
+            <input type="text" id="ffver" list="verList" placeholder="VD: OB46 / 1.99.1" maxlength="24">
+          </div>
+          <datalist id="verList">
+            <option value="Bản mới nhất"></option>
+            <option value="OB44"></option><option value="OB45"></option>
+            <option value="OB46"></option><option value="OB47"></option>
+          </datalist>
+        </div>
+
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="field wide">
+          <label>Số ngón tay</label>
+          <div class="seg" id="segFinger" role="group" aria-label="Số ngón tay">
+            <button type="button" data-v="2">2</button>
+            <button type="button" data-v="3">3</button>
+            <button type="button" data-v="4" class="active">4</button>
+            <button type="button" data-v="5">5</button>
+            <button type="button" data-v="6">6+</button>
+          </div>
+        </div>
+        <div class="field wide">
+          <label>Phong cách chơi</label>
+          <div class="seg" id="segStyle" role="group" aria-label="Phong cách chơi">
+            <button type="button" data-v="rush">Rush</button>
+            <button type="button" data-v="balance" class="active">Cân bằng</button>
+            <button type="button" data-v="sniper">Bắn tỉa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="err" id="formErr"></div>
+
+      <button type="submit" class="cta" id="btnGen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        PHÂN TÍCH &amp; TẠO ĐỘ NHẠY
+      </button>
+    </form>
+
+    <div class="airun" id="aiRun">
+      <div class="airun-top"><span class="spin"></span> AI đang xử lý</div>
+      <ul id="aiLog"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="wrap section" id="results">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ic" style="background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.3);color:var(--cyan)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </span>
+      <div>
+        <h2>Kết quả cho thiết bị của bạn</h2>
+        <p id="resSub">Cấu hình tối ưu theo hồ sơ đã nhập</p>
+      </div>
+    </div>
+
+    <div class="profile" id="profile"></div>
+    <div class="sens-list" id="sensList"></div>
+
+    <div class="res-actions">
+      <button class="btn primary" id="btnCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Sao chép cấu hình
+      </button>
+      <button class="btn" id="btnRerun">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Chạy lại
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KEY / VIP ================= -->
+<section class="wrap section" id="vipSection">
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ic" style="background:rgba(255,176,32,.13);border-color:rgba(255,176,32,.3);color:var(--amber)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2 15.5 7.5"/><circle cx="17" cy="9" r="4"/><path d="m13 13-9 9"/><path d="m5 17 3 3"/></svg>
+      </span>
+      <div>
+        <h2>Khu vực VIP</h2>
+        <p>Nhập key để mở khóa 4 module nâng cao</p>
+      </div>
+    </div>
+
+    <div class="keyzone">
+      <div class="keyrow">
+        <div class="control" style="flex:1">
+          <input type="text" id="keyInput" placeholder="NHẬP KEY VIP…" maxlength="32" aria-label="Key VIP">
+        </div>
+        <button class="btn primary" id="btnKey">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2 15.5 7.5"/><circle cx="17" cy="9" r="4"/><path d="m13 13-9 9"/></svg>
+          Kích hoạt
+        </button>
+      </div>
+      <div class="keystate" id="keyState"><span class="k-dot"></span><span id="keyMsg">Chưa kích hoạt — đang ở bản FREE</span></div>
+      <div class="hint">Key dùng thử: <b>FFVIP-PRO-2026</b></div>
+    </div>
+
+    <div class="vipwrap locked" id="vipWrap">
+      <div class="vipgrid">
+
+        <!-- ==== TÂM ẢO ==== -->
+        <article class="vcard">
+          <div class="vcard-top">
+            <span class="vi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>Tâm ảo</h3>
+              <div class="en">Virtual Crosshair</div>
+            </div>
+          </div>
+          <p>Lớp ngắm cố định giúp mắt luôn bám đúng tâm màn hình, giảm lệch khi vuốt nhanh.</p>
+
+          <div class="xh-stage">
+            <div class="xh" id="xhEl">
+              <div class="bar h t"></div><div class="bar h b"></div>
+              <div class="bar v l"></div><div class="bar v r"></div>
+              <div class="bar c"></div>
+            </div>
+          </div>
+
+          <div class="chips" id="xhStyle">
+            <button data-s="cross" class="active">Chữ thập</button>
+            <button data-s="dot">Chấm</button>
+            <button data-s="circle">Vòng tròn</button>
+          </div>
+
+          <div class="slide">
+            <div class="slide-top"><span>Kích thước</span><b id="xhSizeV">18 px</b></div>
+            <input type="range" id="xhSize" min="8" max="42" value="18">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>Độ mờ</span><b id="xhOpV">100%</b></div>
+            <input type="range" id="xhOp" min="30" max="100" value="100">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>Màu</span><b id="xhColV">#22FF88</b></div>
+            <div class="chips" id="xhCol" style="margin-bottom:0">
+              <button data-c="#22FF88" class="active"></button>
+              <button data-c="#22D3EE"></button>
+              <button data-c="#FF5A1F"></button>
+              <button data-c="#FFB020"></button>
+              <button data-c="#FF3B3B"></button>
+              <button data-c="#FFFFFF"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==== FIX LỐ ==== -->
+        <article class="vcard">
+          <div class="vcard-top">
+            <span class="vi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/><circle cx="21" cy="11" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3>Fix lố</h3>
+              <div class="en">Anti-Overshoot</div>
+            </div>
+          </div>
+          <p>Bộ điều khiển PD: P kéo về tâm, D hãm đà. Tăng D để hết văng, quá cao sẽ giật.</p>
+
+          <div class="curvebox">
+            <svg id="curveSvg" viewBox="0 0 200 88" preserveAspectRatio="none">
+              <line x1="0" y1="62" x2="200" y2="62" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="0" y1="4" x2="0" y2="84" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+              <path id="curvePath" fill="none" stroke="url(#cg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#22d3ee"/><stop offset="60%" stop-color="#ffb020"/><stop offset="100%" stop-color="#ff5a1f"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="curve-legend"><span>0 frame</span><span>tâm</span><span>48</span></div>
+            <div class="curve-verdict good" id="curveVerdict">Đường cong hội tụ sạch</div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-top"><span>kp — lực kéo</span><b id="kpV">0.21</b></div>
+            <input type="range" id="kp" min="6" max="45" value="21">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>kd — hãm đà</span><b id="kdV">0.17</b></div>
+            <input type="range" id="kd" min="4" max="32" value="17">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>maxStep</span><b id="msV">34 px</b></div>
+            <input type="range" id="ms" min="12" max="60" value="34">
+          </div>
+        </article>
+
+        <!-- ==== AIMLOCK ==== -->
+        <article class="vcard">
+          <div class="vcard-top">
+            <span class="vi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+            </span>
+            <div>
+              <h3>Aimlock</h3>
+              <div class="en">FOV Assist</div>
+            </div>
+          </div>
+          <p>Vùng bám tâm: mục tiêu vào FOV thì lực hút kéo tâm về, ra khỏi FOV thì nhả hoàn toàn.</p>
+
+          <div class="fovbox">
+            <div class="fov-ring" id="fovRing"></div>
+            <div class="fov-line" id="fovLine"></div>
+            <div class="fov-center"></div>
+            <div class="fov-tgt" id="fovTgt" style="left:76%;top:36%"></div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-top"><span>FOV bám</span><b id="fovV">220 px</b></div>
+            <input type="range" id="fov" min="120" max="360" value="220">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>Lực hút</span><b id="strV">62%</b></div>
+            <input type="range" id="str" min="20" max="100" value="62">
+          </div>
+        </article>
+
+        <!-- ==== TĂNG NHẠY ==== -->
+        <article class="vcard">
+          <div class="vcard-top">
+            <span class="vi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div>
+              <h3>Tăng nhạy</h3>
+              <div class="en">Sensitivity Boost</div>
+            </div>
+          </div>
+          <p>Đẩy toàn bộ cấu hình lên theo hệ số — dùng khi thấy tâm quá ì, vuốt không kịp.</p>
+
+          <div class="slide">
+            <div class="slide-top"><span>Hệ số tăng</span><b id="boostV">+8%</b></div>
+            <input type="range" id="boost" min="0" max="30" value="8">
+          </div>
+          <div class="slide">
+            <div class="slide-top"><span>Giới hạn trần</span><b id="capV">200</b></div>
+            <input type="range" id="cap" min="150" max="200" value="200">
+          </div>
+
+          <div class="boostbox">
+            <p>Áp dụng lên<br><b id="boostPreview">6 thông số</b></p>
+            <div style="display:flex;gap:8px">
+              <button class="mini" id="btnBoost">Áp dụng</button>
+              <button class="mini ghost" id="btnResetSens">Gốc</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="locklayer">
+        <div class="lk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <b>Khu vực VIP đang khóa</b>
+          <span>Nhập key ở trên để mở 4 module</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="wrap">
+  <div class="fm">
+    <span>⚙ Engine tính toán offline</span>
+    <span>📱 Tối ưu mobile</span>
+    <span>🔑 Key lưu trên máy bạn</span>
+  </div>
+  <p><b>FF SENSITIVITY AI</b> — công cụ tính cấu hình độ nhạy, không can thiệp vào game.<br>
+  Thông số là điểm khởi đầu, hãy chỉnh thêm 5–10 điểm cho vừa tay bạn.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   FF SENSITIVITY AI — engine
+   ============================================================ */
+(function(){
+"use strict";
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var clamp = function(v,a,b){ return Math.min(b, Math.max(a, v)); };
+var round = Math.round;
+
+/* ---------- config ---------- */
+/* Thêm / đổi key của bạn ở đây */
+var KEY_LIST = [
+  "FFVIP-PRO-2026",
+  "ZAKA-FF-MAX",
+  "TAM-AO-ULTRA",
+  "VIP-FIXLO-01",
+  "FREEFIRE-VIP"
+];
+
+var SENS_META = [
+  { k:"general",  label:"Độ nhạy chung",  en:"General",   base:92 },
+  { k:"redDot",   label:"Điểm đỏ",        en:"Red Dot",   base:88 },
+  { k:"scope2x",  label:"Ống ngắm 2x",    en:"2x Scope",  base:82 },
+  { k:"scope4x",  label:"Ống ngắm 4x",    en:"4x Scope",  base:73 },
+  { k:"awm",      label:"Ống ngắm AWM",   en:"AWM",       base:61 },
+  { k:"freeLook", label:"Free Look",      en:"Free Look", base:70 }
+];
+
+var state = {
+  vip: false,
+  finger: 4,
+  style: "balance",
+  result: null,
+  baseSens: null,
+  boost: 0
+};
+
+/* ---------- toast ---------- */
+var toastEl = $("#toast");
+var toastTimer = null;
+function toast(msg, type){
+  toastEl.textContent = msg;
+  toastEl.className = "toast show" + (type ? " " + type : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.className = "toast"; }, 2400);
+}
+
+/* ---------- segmented controls ---------- */
+function bindSeg(sel, key){
+  $$(sel + " button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $$(sel + " button").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var v = btn.getAttribute("data-v");
+      state[key] = isNaN(Number(v)) ? v : Number(v);
+    });
+  });
+}
+bindSeg("#segFinger", "finger");
+bindSeg("#segStyle", "style");
+
+/* ---------- device profile ---------- */
+var BRANDS = [
+  { re:/iphone|ipad|ios|apple/i,  name:"Apple",      touch:1.00, note:"iOS cho cảm giác vuốt tuyến tính, ít gia tốc" },
+  { re:/samsung|galaxy/i,         name:"Samsung",    touch:1.02, note:"One UI có gia tốc nhẹ ở đầu cú vuốt" },
+  { re:/xiaomi|redmi|poco/i,      name:"Xiaomi",     touch:0.99, note:"HyperOS hay cộng thêm gia tốc, dễ văng tâm" },
+  { re:/oppo|realme|oneplus/i,    name:"OPPO/Realme",touch:1.01, note:"ColorOS bám tay khá tốt ở dải giữa" },
+  { re:/vivo|iqoo/i,              name:"vivo/iQOO",  touch:1.03, note:"OriginOS sampling cao, cần hạ để ổn định" },
+  { re:/honor|huawei/i,           name:"Honor/Huawei",touch:1.00,note:"HarmonyOS cân bằng, không cần bù nhiều" }
+];
+
+function detectBrand(name){
+  for (var i = 0; i < BRANDS.length; i++){
+    if (BRANDS[i].re.test(name)) return BRANDS[i];
+  }
+  return { name:"Khác", touch:1.00, note:"Thiết bị chưa có trong hồ sơ, dùng hệ số trung tính" };
+}
+
+/* ---------- AI compute ---------- */
+function computeSens(input){
+  var brand = detectBrand(input.name);
+  var hz = input.hz;
+
+  var hzF   = hz <= 60 ? 0.93 : hz <= 90 ? 1.00 : hz <= 120 ? 1.04 : hz <= 144 ? 1.065 : 1.08;
+  var sizeF = 1 + (6.5 - input.size) * 0.022;
+  var finF  = 1 + (input.finger - 4) * 0.012;
+  var stylF = input.style === "rush" ? 1.07 : input.style === "sniper" ? 0.90 : 1.00;
+  var total = hzF * sizeF * finF * stylF * brand.touch;
+
+  var out = {};
+  SENS_META.forEach(function(m){
+    var v = m.base * total;
+    if (m.k === "awm") v *= (input.style === "sniper" ? 0.94 : 1);
+    if (m.k === "freeLook") v *= (input.style === "rush" ? 1.05 : 1);
+    out[m.k] = clamp(round(v), 30, 200);
+  });
+
+  return {
+    sens: out,
+    brand: brand,
+    factor: total,
+    hzF: hzF, sizeF: sizeF, finF: finF, stylF: stylF
+  };
+}
+
+/* ---------- render results ---------- */
+function renderProfile(input, calc){
+  var items = [
+    ["Thiết bị", input.name],
+    ["Tần số", input.hz + " Hz"],
+    ["Màn hình", input.size.toFixed(1) + "\""],
+    ["Phong cách", input.style === "rush" ? "Rush" : input.style === "sniper" ? "Bắn tỉa" : "Cân bằng"],
+    ["Ngón tay", input.finger + " ngón"],
+    ["Hệ số bù", "×" + calc.factor.toFixed(2)]
+  ];
+  if (input.ffver) items.push(["FF", input.ffver]);
+
+  $("#profile").innerHTML = items.map(function(it){
+    return '<div class="pf"><span class="k">' + esc(it[0]) + '</span><b>' + esc(String(it[1])) + '</b></div>';
+  }).join("");
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+  });
+}
+
+function renderSens(sens){
+  var html = SENS_META.map(function(m){
+    var v = sens[m.k];
+    var pct = clamp(v / 200 * 100, 2, 100);
+    return '' +
+      '<div class="sens" data-k="' + m.k + '">' +
+        '<div class="sens-name">' + esc(m.label) + ' <span class="tag">' + esc(m.en) + '</span></div>' +
+        '<div class="sens-val"><span class="num" data-target="' + v + '">0</span><span class="u">/200</span></div>' +
+        '<div class="sens-track"><div class="sens-fill" data-pct="' + pct + '"></div></div>' +
+      '</div>';
+  }).join("");
+
+  var list = $("#sensList");
+  list.innerHTML = html;
+
+  requestAnimationFrame(function(){
+    $$("#sensList .sens-fill").forEach(function(el){
+      el.style.width = el.getAttribute("data-pct") + "%";
+    });
+    $$("#sensList .num").forEach(function(el){
+      animateNum(el, Number(el.getAttribute("data-target")));
+    });
+  });
+}
+
+function animateNum(el, target){
+  var start = performance.now();
+  var dur = 720;
+  function step(t){
+    var p = Math.min(1, (t - start) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = round(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- AI log animation ---------- */
+function runLogs(lines){
+  var ul = $("#aiLog");
+  ul.innerHTML = "";
+  return new Promise(function(resolve){
+    var i = 0;
+    (function next(){
+      if (i >= lines.length){ resolve(); return; }
+      var li = document.createElement("li");
+      li.innerHTML = lines[i];
+      li.style.animationDelay = "0ms";
+      ul.appendChild(li);
+      i++;
+      setTimeout(next, 250 + Math.random() * 160);
+    })();
+  });
+}
+
+/* ---------- form submit ---------- */
+$("#ffForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var errEl = $("#formErr");
+  errEl.classList.remove("show");
+
+  var name = $("#devName").value.trim();
+  var size = parseFloat($("#size").value);
+  var hz = Number($("#hz").value);
+  var ffver = $("#ffver").value.trim();
+
+  if (!name){
+    errEl.textContent = "Nhập tên thiết bị trước đã (VD: iPhone 13).";
+    errEl.classList.add("show");
+    $("#devName").focus();
+    return;
+  }
+  if (!size || size < 4 || size > 13){
+    errEl.textContent = "Kích thước màn hình phải trong khoảng 4 – 13 inch.";
+    errEl.classList.add("show");
+    $("#size").focus();
+    return;
+  }
+
+  var input = { name: name, size: size, hz: hz, fingerprint: 0, finger: state.finger, style: state.style, ffver: ffver };
+  var calc = computeSens(input);
+
+  $("#btnGen").disabled = true;
+  $("#aiRun").classList.add("show");
+  $("#results").classList.remove("show");
+
+  var brand = calc.brand;
+  var lines = [
+    "Đọc hồ sơ thiết bị: <b>" + esc(name) + "</b> · " + hz + "Hz · " + size.toFixed(1) + "\"",
+    "Nhận diện hãng: <b>" + esc(brand.name) + "</b> — " + esc(brand.note),
+    "Hệ số tần số quét: <b>×" + calc.hzF.toFixed(3) + "</b>",
+    "Bù kích thước màn hình: <b>×" + calc.sizeF.toFixed(3) + "</b>",
+    "Bù số ngón tay (" + state.finger + "): <b>×" + calc.finF.toFixed(3) + "</b>",
+    "Bù phong cách chơi: <b>×" + calc.stylF.toFixed(3) + "</b>",
+    (ffver ? "Ghi nhận phiên bản FF: <b>" + esc(ffver) + "</b>" : "Phiên bản FF: dùng mặc định"),
+    "Tổng hợp 6 thông số… <b>OK</b>"
+  ];
+
+  runLogs(lines).then(function(){
+    state.result = calc;
+    state.baseSens = Object.assign({}, calc.sens);
+    renderProfile(input, calc);
+    renderSens(calc.sens);
+
+    $("#aiRun").classList.remove("show");
+    $("#btnGen").disabled = false;
+    $("#results").classList.add("show");
+    $("#resSub").textContent = "Đã tối ưu cho " + name + " · " + hz + "Hz";
+
+    if (state.vip) applyVipDefaults(calc, brand);
+
+    $("#results").scrollIntoView({ behavior:"smooth", block:"start" });
+    toast("Đã tạo cấu hình cho " + name, "ok");
+  });
+});
+
+/* ---------- copy ---------- */
+$("#btnCopy").addEventListener("click", function(){
+  if (!state.result) return;
+  var s = state.result.sens;
+  var lines = ["🎯 CẤU HÌNH ĐỘ NHẠY FF"];
+  SENS_META.forEach(function(m){ lines.push(m.label + ": " + s[m.k]); });
+  var txt = lines.join("\n");
+
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      toast("Đã sao chép cấu hình", "ok");
+    }).catch(function(){
+      fallbackCopy(txt);
+    });
+  } else {
+    fallbackCopy(txt);
+  }
+});
+
+function fallbackCopy(txt){
+  var ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); toast("Đã sao chép cấu hình", "ok"); }
+  catch(e){ toast("Không sao chép được, tự chọn tay nhé", "bad"); }
+  document.body.removeChild(ta);
+}
+
+$("#btnRerun").addEventListener("click", function(){
+  $("#ffForm").scrollIntoView({ behavior:"smooth", block:"center" });
+  $("#devName").focus();
+});
+
+/* ============================================================
+   KEY SYSTEM
+   ============================================================ */
+function normalizeKey(k){
+  return String(k || "").trim().toUpperCase();
+}
+
+$("#btnKey").addEventListener("click", activateKey);
+$("#keyInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); activateKey(); }
+});
+
+function activateKey(){
+  var raw = normalizeKey($("#keyInput").value);
+  var stateEl = $("#keyState");
+  var msgEl = $("#keyMsg");
+
+  if (!raw){
+    stateEl.className = "keystate bad";
+    msgEl.textContent = "Chưa nhập key";
+    toast("Nhập key trước đã", "bad");
+    return;
+  }
+
+  if (KEY_LIST.indexOf(raw) !== -1){
+    state.vip = true;
+    stateEl.className = "keystate ok";
+    msgEl.textContent = "Đã kích hoạt VIP — mở khóa 4 module";
+    $("#vipWrap").classList.remove("locked");
+    $("#topChip").classList.add("on");
+    $("#topChipText").textContent = "VIP ACTIVE";
+    $("#keyInput").value = "";
+    $("#keyInput").disabled = true;
+    $("#btnKey").textContent = "Đã kích hoạt";
+    $("#btnKey").style.opacity = ".7";
+    try { localStorage.setItem("ffsens_vip", "1"); } catch(e){}
+    toast("Kích hoạt VIP thành công 🔥", "ok");
+    if (state.result) applyVipDefaults(state.result, state.result.brand);
+  } else {
+    stateEl.className = "keystate bad";
+    msgEl.textContent = "Key không hợp lệ — kiểm tra lại";
+    toast("Key sai rồi, thử lại nhé", "bad");
+  }
+}
+
+/* restore vip */
+(function restore(){
+  try {
+    if (localStorage.getItem("ffsens_vip") === "1"){
+      state.vip = true;
+      $("#keyState").className = "keystate ok";
+      $("#keyMsg").textContent = "Đã kích hoạt VIP — mở khóa 4 module";
+      $("#vipWrap").classList.remove("locked");
+      $("#topChip").classList.add("on");
+      $("#topChipText").textContent = "VIP ACTIVE";
+      $("#keyInput").value = "";
+      $("#keyInput").disabled = true;
+      $("#btnKey").textContent = "Đã kích hoạt";
+      $("#btnKey").style.opacity = ".7";
+    }
+  } catch(e){}
+})();
+
+/* ---------- VIP defaults from device ---------- */
+function applyVipDefaults(calc, brand){
+  var hz = Number($("#hz").value);
+  var size = parseFloat($("#size").value) || 6.5;
+
+  var xhSize = clamp(round(size * 2.6), 10, 34);
+  $("#xhSize").value = xhSize;
+  $("#xhSizeV").textContent = xhSize + " px";
+
+  var kp = hz >= 120 ? 0.21 : 0.25;
+  var kd = hz >= 120 ? 0.17 : 0.19;
+  var ms = hz >= 120 ? 34 : 40;
+  $("#kp").value = round(kp * 100);
+  $("#kd").value = round(kd * 100);
+  $("#ms").value = ms;
+  syncFix();
+
+  var fov = clamp(round(180 + (size - 6) * 26), 140, 340);
+  $("#fov").value = fov;
+  $("#fovV").textContent = fov + " px";
+  drawFov();
+
+  toast("Đã nạp thông số VIP theo thiết bị", "ok");
+}
+
+/* ============================================================
+   TÂM ẢO
+   ============================================================ */
+var xhEl = $("#xhEl");
+var xhStyleCur = "cross";
+
+function renderCrosshair(){
+  var size = Number($("#xhSize").value);
+  var op = Number($("#xhOp").value) / 100;
+  var col = xhEl.style.getPropertyValue("--col") || "#22FF88";
+
+  xhEl.style.setProperty("--sz", size + "px");
+  xhEl.style.setProperty("--op", op);
+
+  xhEl.innerHTML = "";
+  if (xhStyleCur === "cross"){
+    ["bar h t","bar h b","bar v l","bar v r","bar c"].forEach(function(c){
+      var d = document.createElement("div");
+      d.className = c;
+      xhEl.appendChild(d);
+    });
+  } else if (xhStyleCur === "dot"){
+    var dot = document.createElement("div");
+    dot.className = "bar c";
+    dot.style.width = (size * 0.28) + "px";
+    dot.style.height = (size * 0.28) + "px";
+    xhEl.appendChild(dot);
+  } else {
+    var ring = document.createElement("div");
+    ring.className = "xh-ring";
+    xhEl.appendChild(ring);
+    var c2 = document.createElement("div");
+    c2.className = "bar c";
+    xhEl.appendChild(c2);
+  }
+}
+
+$("#xhSize").addEventListener("input", function(){
+  $("#xhSizeV").textContent = $("#xhSize").value + " px";
+  renderCrosshair();
+});
+$("#xhOp").addEventListener("input", function(){
+  $("#xhOpV").textContent = $("#xhOp").value + "%";
+  renderCrosshair();
+});
+$$("#xhStyle button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$("#xhStyle button").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    xhStyleCur = b.getAttribute("data-s");
+    renderCrosshair();
+  });
+});
+$$("#xhCol button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$("#xhCol button").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    var c = b.getAttribute("data-c");
+    xhEl.style.setProperty("--col", c);
+    $("#xhColV").textContent = c.toUpperCase();
+    renderCrosshair();
+  });
+});
+
+/* set swatch colors */
+$$("#xhCol button").forEach(function(b){
+  var c = b.getAttribute("data-c");
+  b.style.background = c;
+  b.style.width = "22px";
+  b.style.height = "22px";
+  b.style.padding = "0";
+  b.style.borderRadius = "6px";
+  b.style.border = "2px solid rgba(255,255,255,.2)";
+});
+xhEl.style.setProperty("--col", "#22FF88");
+
+/* ============================================================
+   FIX LỐ — PD curve
+   ============================================================ */
+function pdCurve(kp, kd, maxStep){
+  var err = 100, prev = 100, pts = [];
+  for (var i = 0; i < 48; i++){
+    var out = kp * err + kd * (err - prev);
+    prev = err;
+    var dist = Math.abs(err);
+    out *= clamp(dist / 45, 0.12, 1);
+    out = clamp(out, -maxStep, maxStep);
+    err -= out;
+    pts.push(err);
+  }
+  return pts;
+}
+
+function syncFix(){
+  var kp = Number($("#kp").value) / 100;
+  var kd = Number($("#kd").value) / 100;
+  var ms = Number($("#ms").value);
+
+  $("#kpV").textContent = kp.toFixed(2);
+  $("#kdV").textContent = kd.toFixed(2);
+  $("#msV").textContent = ms + " px";
+
+  drawCurve(kp, kd, ms);
+}
+
+function drawCurve(kp, kd, ms){
+  var pts = pdCurve(kp, kd, ms);
+  var W = 200, H = 88;
+  var mid = 62;              /* đường tâm (err = 0) */
+  var scale = 0.5;           /* 100 đơn vị lỗi -> 50px */
+
+  var d = "";
+  for (var i = 0; i < pts.length; i++){
+    var x = (i / (pts.length - 1)) * W;
+    var y = clamp(mid - pts[i] * scale, 2, H - 2);
+    d += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+  }
+  $("#curvePath").setAttribute("d", d);
+
+  /* verdict: overshoot = err âm */
+  var minErr = Math.min.apply(null, pts);
+  var last = pts[pts.length - 1];
+  var vEl = $("#curveVerdict");
+  var overshoot = Math.abs(minErr);
+
+  if (overshoot > 6){
+    vEl.className = "curve-verdict bad";
+    vEl.textContent = "Còn lố " + round(overshoot) + " đơn vị — tăng kd thêm " + (kd < 0.3 ? "0.02" : "0.01");
+  } else if (Math.abs(last) > 11){
+    vEl.className = "curve-verdict warn";
+    vEl.textContent = "Hội tụ hơi chậm — nhích kp lên";
+  } else {
+    vEl.className = "curve-verdict good";
+    vEl.textContent = "Đường cong hội tụ sạch, không lố";
+  }
+}
+
+["#kp","#kd","#ms"].forEach(function(sel){
+  $(sel).addEventListener("input", syncFix);
+});
+
+/* ============================================================
+   AIMLOCK FOV
+   ============================================================ */
+function drawFov(){
+  var fov = Number($("#fov").value);
+  var str = Number($("#str").value);
+  var ring = $("#fovRing");
+  var box = 126;
+  var d = clamp(fov / 360 * box * 0.86, 26, 112);
+  ring.style.width = d + "px";
+  ring.style.height = d + "px";
+  ring.style.borderColor = "rgba(139,92,246," + (0.35 + str / 200) + ")";
+
+  $("#fovV").textContent = fov + " px";
+  $("#strV").textContent = str + "%";
+}
+["#fov","#str"].forEach(function(sel){
+  $(sel).addEventListener("input", drawFov);
+});
+
+/* ============================================================
+   TĂNG NHẠY
+   ============================================================ */
+$("#boost").addEventListener("input", function(){
+  var b = Number($("#boost").value);
+  state.boost = b;
+  $("#boostV").textContent = "+" + b + "%";
+  $("#boostPreview").textContent = b === 0 ? "6 thông số" : "×" + (1 + b/100).toFixed(2);
+});
+$("#cap").addEventListener("input", function(){
+  $("#capV").textContent = $("#cap").value;
+});
+
+$("#btnBoost").addEventListener("click", function(){
+  if (!state.result){
+    toast("Tạo cấu hình trước đã", "bad");
+    return;
+  }
+  var b = Number($("#boost").value) / 100;
+  var cap = Number($("#cap").value);
+  var out = {};
+  SENS_META.forEach(function(m){
+    out[m.k] = clamp(round(state.result.sens[m.k] * (1 + b)), 30, cap);
+  });
+  state.result.sens = out;
+  renderSens(out);
+  toast("Đã tăng " + round(b * 100) + "% toàn bộ cấu hình", "ok");
+});
+
+$("#btnResetSens").addEventListener("click", function(){
+  if (!state.baseSens){
+    toast("Chưa có cấu hình gốc", "bad");
+    return;
+  }
+  state.result.sens = Object.assign({}, state.baseSens);
+  renderSens(state.baseSens);
+  toast("Đã trả về cấu hình gốc", "ok");
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderCrosshair();
+syncFix();
+drawFov();
+
+})();
+</script>
+</body>
+</html>
